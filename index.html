@@ -313,6 +313,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg0);color:var
     </div>
     <div class="section-label">Data Sources</div>
     <div id="sourcesList"></div>
+    <div style="margin-top:14px;padding-top:8px;border-top:1px solid var(--line2);font-size:9.5px;letter-spacing:.18em;color:var(--cy-dim);text-align:center">© 2026 CHAMITH ASHAN</div>
   </div>
   <div id="sbToggle" title="collapse">◀</div>
 </aside>
@@ -344,7 +345,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg0);color:var
   <div>ZOOM <b id="rdZoom">—</b></div>
   <div>OBJECTS <b id="rdObj">—</b></div>
 </div>
-<div id="hudBR"><div class="t">LIVE EARTH</div>DATA MONITOR<br><span id="brCoord">SUN —</span></div>
+<div id="hudBR"><div class="t">LIVE EARTH</div>DATA MONITOR<br><span id="brCoord">SUN —</span><div style="font-size:9px;letter-spacing:.22em;color:var(--cy-dim);margin-top:2px">© 2026 CHAMITH ASHAN</div></div>
 <div class="hud-corner" id="hcTL"></div><div class="hud-corner" id="hcTR"></div>
 <div class="hud-corner" id="hcBL2"></div><div class="hud-corner" id="hcBR2"></div>
 
@@ -1259,12 +1260,12 @@ async function pollEvents(){
   Sources.try('gdelt');
   let feats=null, src='GDELT v2 GEO';
   try{
-    let r=await netFetch(CFG.GDELT_GEO(CFG.EVENTS_QUERY),{timeout:18000,retries:0});
+    let r=await netFetch(CFG.GDELT_GEO(CFG.EVENTS_QUERY),{timeout:5000,retries:0});
     if(r.ok&&r.value&&Array.isArray(r.value.features))feats=r.value.features;
     else if(r.error&&r.error._cors)throw r.error;
     if(!feats){ src='GDELT v1 GKG';
       const q=CFG.EVENTS_QUERY.split(' OR ')[0];
-      r=await netFetch(CFG.GDELT_V1(q),{timeout:18000,retries:0});
+      r=await netFetch(CFG.GDELT_V1(q),{timeout:5000,retries:0});
       if(r.ok&&r.value&&Array.isArray(r.value.features))feats=r.value.features;
       else if(r.error&&r.error._cors)throw r.error;
     }
@@ -2279,7 +2280,7 @@ async function bootSequence(){
   bootMark('events','run'); pollEvents(); setInterval(pollEvents,CFG.GDELT_CYCLE_MS);
   bootMark('quakes','run'); pollQuakes(); setInterval(pollQuakes,CFG.USGS_CYCLE_MS);
   bootMark('storms','run'); pollStorms(); setInterval(pollStorms,CFG.EONET_CYCLE_MS);
-  setTimeout(()=>finishBoot(),30000);                  // never hang boot on one source
+  setTimeout(()=>finishBoot(),8000);                  // never hang boot on one source
   await loadAllSatGroups();                            // satellites (biggest payload)
   setInterval(()=>{ if(Date.now()-S.lastSatTLE>CFG.TLE_REFRESH_MS){ (async()=>{ for(const [g]of CFG.SAT_GROUPS){ Cache.delete('tle:'+g); await LiveEarthDB.del('tle:'+g); } await loadAllSatGroups(); })(); } },600000);
 }
